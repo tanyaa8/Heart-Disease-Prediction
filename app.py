@@ -7,8 +7,13 @@ st.set_page_config(page_title="Heart Disease Risk Screener", page_icon="❤️",
 
 @st.cache_resource
 def load_artifacts():
-    model = joblib.load("models/heart_model.joblib")
-    config = joblib.load("models/model_config.joblib")
+    import os
+import joblib
+
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+model = joblib.load(os.path.join(BASE_DIR, "models", "heart_model.joblib"))
+config = joblib.load(os.path.join(BASE_DIR, "models", "model_config.joblib")))
     return model, config["columns"], config["threshold"]
 
 
