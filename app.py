@@ -12,8 +12,13 @@ import joblib
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-model = joblib.load(os.path.join(BASE_DIR, "models", "heart_model.joblib"))
-config = joblib.load(os.path.join(BASE_DIR, "models", "model_config.joblib")))
+model = joblib.load(
+    os.path.join(BASE_DIR, "models", "heart_model.joblib")
+)
+
+config = joblib.load(
+    os.path.join(BASE_DIR, "models", "model_config.joblib")
+)
     return model, config["columns"], config["threshold"]
 
 
